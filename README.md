@@ -66,15 +66,15 @@ The core of the project involved performing computer vision at two levels: at th
 **Disk Detection (disk_detect)**
 
 <p align="center">
-<img src="./img/diskd.jpg" width="35%">
+<img src="./img/diskd.png" width="35%">
 </p>
 <p align="center">
 Disk Detection
-
 </p>
+
 - Detects disks using Hough Circle Transform.
 
-    ``` python
+    ```python
     # Apply Hough Circle Transform
     print("Detecting circles...")
     circles = cv2.HoughCircles(canny, cv2.HOUGH_GRADIENT, dp = 1.0, minDist = 20, param1 = 25, param2 = 22, minRadius = (width // 98), maxRadius = (width // 50) )
@@ -89,7 +89,7 @@ Disk Detection
 
 **Pin Detection (pin_detect)**
 <p align="center">
-<img src="./img/pind.jpg" width="35%">
+<img src="./img/pind.png" width="35%">
 </p>
 <p align="center">
 Pin Detection
@@ -153,14 +153,14 @@ Labview will go through and evaluate each disk to see if it meets thickness requ
 3. Labview Control
 Labview functions as the primary control software of the program
 
-#### 3.1 Python 
-Labview performs necessary python function calls when necessary that otherwise wouldn't be possible in LabVIEW such as computer vision.
+- 3.1 Python 
+    Labview performs necessary python function calls when necessary that otherwise wouldn't be possible in LabVIEW such as computer vision.
 
-#### 3.2 Thorlabs Motor Controller
+ - 3.2 Thorlabs Motor Controller
 LabVIEW controls and determines how to move the Keyence stage using the Thorlabs Motor Controller and based on detected disk and pin location
 
-#### 3.3 Keyence Reading
+ - 3.3 Keyence Reading
 Once the stage has been moved over the pin, LabVIEW will command the keyence instrument to take a reading and record that data
 
-#### 3.4 Data Collection
+ - 3.4 Data Collection
 Finally, once we've recorded the data for each pin we'll go through and evaluate each one and save relevant data into a timestamped folder.
